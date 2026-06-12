@@ -1,0 +1,1 @@
+{"scripts":{"dev":"bun --watch server/index.js & bun run dev:client","dev:server":"bun --watch server/index.js","dev:client":"vite --host 0.0.0.0 --port 5173 client","build":"vite build client --outDir ../dist"},"dependencies":{"@vitejs/plugin-react":"latest","vite":"latest","react":"latest","react-dom":"latest"},"devDependencies":{}}
