@@ -108,7 +108,7 @@ Bun.serve({
         }
       }
       if (url.pathname === '/api/health') return json({ ok: true });
-      return new Response('Judol Demo API aktif. Buka Vite client di http://localhost:5173/player atau /admin', { headers: { 'content-type': 'text/plain' } });
+      return new Response('Judol Demo API aktif. Buka Vite client di https://judjud.flowless.my.id/player atau /admin', { headers: { 'content-type': 'text/plain' } });
     } catch (e) { return error(e); }
   },
   websocket: {
@@ -118,4 +118,4 @@ Bun.serve({
   }
 });
 
-console.log('Server demo judol edukatif berjalan di http://localhost:3000');
+console.log('Server demo judol edukatif berjalan di http://localhost:3000 (Tunnel: https://judbe.flowless.my.id)');

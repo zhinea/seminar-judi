@@ -73,7 +73,7 @@ function AuthForm({ onAuth }) {
 
       <div className="education-alert" style={{ marginBottom: '20px', background: 'rgba(245, 158, 11, 0.05)', borderColor: 'rgba(245, 158, 11, 0.2)', color: '#fed7aa' }}>
         ⚠️ <b>INFORMASI SIMULASI</b>
-        <p style={{ marginTop: '4px', fontSize: '11px' }}>Permainan ini menggunakan koin demo tanpa nilai riil untuk membongkar manipulasi sistem bandar.</p>
+        <p style={{ marginTop: '4px', fontSize: '11px' }}>Permainan ini menggunakan saldo rupiah demo tanpa nilai riil untuk membongkar manipulasi sistem bandar.</p>
       </div>
 
       <form onSubmit={submit} className="auth-form-fields">
@@ -476,7 +476,7 @@ function PlayerPage() {
                 <div className="bet-box">
                   <div className="bet-label-row">
                     <span>Nominal Taruhan (Saldo: {money(user.balance)})</span>
-                    <span>(1 Koin = Rp 1.000)</span>
+                    <span>Nilai Taruhan: {money(amount)}</span>
                   </div>
 
                   <div className="bet-input-wrapper">
@@ -489,9 +489,9 @@ function PlayerPage() {
                   </div>
 
                   <div className="quick-amount-grid">
-                    <button className="btn-quick" onClick={() => setAmount(10)} disabled={round?.status === 'flying' && activeBet}>Min</button>
-                    <button className="btn-quick" onClick={() => setAmount((a) => a + 100)} disabled={round?.status === 'flying' && activeBet}>+100</button>
-                    <button className="btn-quick" onClick={() => setAmount((a) => a + 500)} disabled={round?.status === 'flying' && activeBet}>+500</button>
+                    <button className="btn-quick" onClick={() => setAmount(10)} disabled={round?.status === 'flying' && activeBet}>Rp 10rb</button>
+                    <button className="btn-quick" onClick={() => setAmount((a) => a + 100)} disabled={round?.status === 'flying' && activeBet}>+Rp 100rb</button>
+                    <button className="btn-quick" onClick={() => setAmount((a) => a + 500)} disabled={round?.status === 'flying' && activeBet}>+Rp 500rb</button>
                     <button className="btn-quick" onClick={() => setAmount(Number(user.balance))} disabled={round?.status === 'flying' && activeBet}>Max</button>
                   </div>
                 </div>
@@ -608,7 +608,12 @@ function PlayerPage() {
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Nominal Deposit (Koin)</label>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <label style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--text-muted)' }}>Nominal Deposit (Koin Demo)</label>
+                      {modalAmount && (
+                        <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 'bold' }}>Setara: {money(modalAmount)}</span>
+                      )}
+                    </div>
                     <input
                       type="number"
                       value={modalAmount}
@@ -634,7 +639,14 @@ function PlayerPage() {
                     <input type="text" placeholder="Nama Bank Tujuan / E-Wallet" style={{ background: '#0f1320', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '10px', color: 'white', borderRadius: '8px', margin: 0 }} />
                     <input type="text" placeholder="Nama Pemilik Rekening" style={{ background: '#0f1320', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '10px', color: 'white', borderRadius: '8px', margin: 0 }} />
                     <input type="text" placeholder="Nomor Rekening / No. HP" style={{ background: '#0f1320', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '10px', color: 'white', borderRadius: '8px', margin: 0 }} />
-                    <input type="number" placeholder="Nominal Penarikan" value={modalAmount} onChange={(e) => setModalAmount(e.target.value)} style={{ background: '#0f1320', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '10px', color: 'white', borderRadius: '8px', margin: 0 }} />
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <input type="number" placeholder="Nominal Penarikan (Koin Demo)" value={modalAmount} onChange={(e) => setModalAmount(e.target.value)} style={{ background: '#0f1320', border: '1px solid rgba(255, 255, 255, 0.08)', padding: '10px', color: 'white', borderRadius: '8px', margin: 0 }} />
+                      {modalAmount && (
+                        <div style={{ fontSize: '11px', color: '#fbbf24', textAlign: 'right', fontWeight: 'bold' }}>
+                          Setara: {money(modalAmount)}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <button className="btn-game-action bet" style={{ width: '100%', marginTop: '10px' }} onClick={() => handleSimulatedTransaction('withdraw')}>
@@ -1005,10 +1017,10 @@ function AdminPage() {
                   </td>
                   <td>
                     <button className="admin-btn-action" onClick={() => balance(p, 100)}>
-                      +100
+                      +Rp 100.000
                     </button>
                     <button className="admin-btn-action" onClick={() => balance(p, -100)}>
-                      -100
+                      -Rp 100.000
                     </button>
                   </td>
                 </tr>
@@ -1212,6 +1224,7 @@ function GatesOfOlympus({ user, setUser, money, request }) {
         <div className="bet-box">
           <div className="bet-label-row">
             <span>Nominal Spin (Saldo: {money(user.balance)})</span>
+            <span>Nilai Spin: {money(betSize)}</span>
           </div>
           <div className="bet-input-wrapper">
             <input
@@ -1222,9 +1235,9 @@ function GatesOfOlympus({ user, setUser, money, request }) {
             />
           </div>
           <div className="quick-amount-grid">
-            <button className="btn-quick" onClick={() => setBetSize(50)} disabled={spinning}>50</button>
-            <button className="btn-quick" onClick={() => setBetSize(100)} disabled={spinning}>100</button>
-            <button className="btn-quick" onClick={() => setBetSize(500)} disabled={spinning}>500</button>
+            <button className="btn-quick" onClick={() => setBetSize(50)} disabled={spinning}>Rp 50rb</button>
+            <button className="btn-quick" onClick={() => setBetSize(100)} disabled={spinning}>Rp 100rb</button>
+            <button className="btn-quick" onClick={() => setBetSize(500)} disabled={spinning}>Rp 500rb</button>
             <button className="btn-quick" onClick={() => setBetSize(Number(user.balance))} disabled={spinning}>Max</button>
           </div>
         </div>
@@ -1330,7 +1343,7 @@ function GatesOfOlympus({ user, setUser, money, request }) {
 }
 
 function money(n) {
-  return `${Number(n || 0).toLocaleString('id-ID', { maximumFractionDigits: 0 })} Koin`;
+  return `Rp. ${Number((n || 0) * 1000).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
